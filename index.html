@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087b50">
+  <title>የኢትዮጵያ ቀን መቁጠሪያ</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="creator-banner">
+    <strong>Melaku Woldie</strong>
+    <span>ID: GUR = 01207/17</span>
+    <span>Information System</span>
+  </div>
+
+  <div class="brand">
+    <div class="brand-mark">🇪🇹</div>
+    <div>
+      <h1>የኢትዮጵያ ቀን መቁጠሪያ</h1>
+      <p>Ethiopian Calendar</p>
+    </div>
+  </div>
+</header>
+
+<main class="main-content">
+
+  <!-- HOME -->
+  <section id="page-home" class="page active">
+
+    <div class="welcome-card">
+      <p class="eyebrow">WELCOME</p>
+      <h2>እንኳን ወደ ቀን መቁጠሪያው በደህና መጡ!</h2>
+      <p>ቀን፣ ሰዓትና በዓላትን በአንድ ቦታ ይመልከቱ።</p>
+    </div>
+
+    <div class="today-card">
+      <p class="eyebrow">TODAY</p>
+      <h2>የዛሬ ቀን</h2>
+      <p id="home-ethiopian-date" class="big-date">...</p>
+      <p id="home-gregorian-date" class="muted"></p>
+      <p id="home-weekday" class="weekday"></p>
+    </div>
+
+    <!-- CLOCK -->
+    <div class="panel clock-panel">
+      <p class="eyebrow">ETHIOPIAN & INTERNATIONAL TIME</p>
+      <h2>የሰዓት ስርዓት</h2>
+
+      <div class="clock-box">
+        <p>የኢትዮጵያ ሰዓት</p>
+        <div id="ethiopian-clock" class="clock-time">12:00:00</div>
+        <p id="ethiopian-period" class="clock-period">ጠዋት</p>
+      </div>
+
+      <div class="clock-box international-clock">
+        <p>International Time</p>
+        <div id="international-clock" class="clock-time">06:00:00</div>
+        <p id="international-date" class="clock-period"></p>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick-card" data-go="calendar">
+        <span>📅</span>
+        <b>Calendar</b>
+        <small>የወር ቀን መቁጠሪያ</small>
+      </button>
+
+      <button class="quick-card" data-go="convert">
+        <span>🔄</span>
+        <b>Convert</b>
+        <small>ቀን መቀየሪያ</small>
+      </button>
+
+      <button class="quick-card" data-go="holidays">
+        <span>🎉</span>
+        <b>Holidays</b>
+        <small>የበዓላት ዝርዝር</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="page-calendar" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">ETHIOPIAN DATE</p>
+      <h2>የኢትዮጵያ ቀን መቁጠሪያ</h2>
+    </div>
+
+    <div class="panel">
+      <div class="calendar-toolbar">
+        <button id="previous-month" class="arrow-button">‹</button>
+        <div>
+          <h3 id="calendar-month-title">መስከረም</h3>
+          <p id="calendar-year-title" class="muted"></p>
+        </div>
+        <button id="next-month" class="arrow-button">›</button>
+      </div>
+
+      <div class="weekdays">
+        <span>እሑድ</span>
+        <span>ሰኞ</span>
+        <span>ማክሰኞ</span>
+        <span>ረቡዕ</span>
+        <span>ሐሙስ</span>
+        <span>ዓርብ</span>
+        <span>ቅዳሜ</span>
+      </div>
+
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </div>
+
+    <div id="selected-date-info" class="info-panel">
+      ቀን ይምረጡ።
+    </div>
+  </section>
+
+  <!-- CONVERTER -->
+  <section id="page-convert" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">DATE CONVERTER</p>
+      <h2>ቀን መቀየሪያ</h2>
+    </div>
+
+    <div class="panel converter-panel">
+      <div class="field-group">
+        <label for="gregorian-input">Gregorian Date → Ethiopian Date</label>
+        <input type="date" id="gregorian-input">
+        <button id="gregorian-convert" class="primary-button">
+          ወደ ኢትዮጵያ ቀይር
+        </button>
+        <p id="gregorian-result" class="result-box">ውጤቱ እዚህ ይታያል።</p>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <div class="field-group">
+        <label>ኢትዮጵያዊ ቀን → Gregorian Date</label>
+
+        <div class="input-row">
+          <div>
+            <label for="eth-day">ቀን</label>
+            <input type="number" id="eth-day" min="1" max="30" value="1">
+          </div>
+
+          <div>
+            <label for="eth-month">ወር</label>
+            <select id="eth-month">
+              <option value="0">መስከረም</option>
+              <option value="1">ጥቅምት</option>
+              <option value="2">ኅዳር</option>
+              <option value="3">ታኅሣሥ</option>
+              <option value="4">ጥር</option>
+              <option value="5">የካቲት</option>
+              <option value="6">መጋቢት</option>
+              <option value="7">ሚያዝያ</option>
+              <option value="8">ግንቦት</option>
+              <option value="9">ሰኔ</option>
+              <option value="10">ሐምሌ</option>
+              <option value="11">ነሐሴ</option>
+              <option value="12">ጳጉሜ</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="eth-year">ዓመት</label>
+            <input type="number" id="eth-year" min="1" value="2018">
+          </div>
+        </div>
+
+        <button id="ethiopian-convert" class="primary-button">
+          ወደ Gregorian ቀይር
+        </button>
+
+        <p id="ethiopian-result" class="result-box">ውጤቱ እዚህ ይታያል።</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOLIDAYS -->
+  <section id="page-holidays" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">ETHIOPIAN HOLIDAYS</p>
+      <h2>የበዓላት ዝርዝር</h2>
+      <p class="muted">የሃይማኖትና የባህል በዓላት</p>
+    </div>
+
+    <div class="holiday-tabs">
+      <button class="holiday-filter active" data-category="all">ሁሉም</button>
+      <button class="holiday-filter" data-category="orthodox">ኦርቶዶክስ</button>
+      <button class="holiday-filter" data-category="muslim">ሙስሊም</button>
+      <button class="holiday-filter" data-category="ethnic">ብሔር</button>
+      <button class="holiday-filter" data-category="national">ብሔራዊ</button>
+    </div>
+
+    <div id="holiday-list" class="holiday-list"></div>
+
+    <p class="small-note">
+      ማስታወሻ፦ የእስልምና በዓላት በጨረቃ እይታ ሊለያዩ ይችላሉ።
+      አንዳንድ የባህል በዓላትም በክልልና በዓመት ሊለያዩ ይችላሉ።
+    </p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="page-about" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">ABOUT THIS APP</p>
+      <h2>ስለ App ይህ</h2>
+    </div>
+
+    <div class="panel about-panel">
+      <div class="about-logo">🇪🇹</div>
+      <h3>የኢትዮጵያ ቀን መቁጠሪያ</h3>
+      <p class="muted">Ethiopian Calendar Application</p>
+
+      <div class="about-details">
+        <p><span>Developer</span><strong>Melaku Woldie</strong></p>
+        <p><span>ID Number</span><strong>GUR = 01207/17</strong></p>
+        <p><span>Department</span><strong>Information System</strong></p>
+        <p><span>Version</span><strong>2.0</strong></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </button>
+
+  <button class="nav-item" data-page="calendar">
+    <span class="nav-icon">▦</span>
+    <span>Calendar</span>
+  </button>
+
+  <button class="nav-item" data-page="convert">
+    <span class="nav-icon">⇄</span>
+    <span>Convert</span>
+  </button>
+
+  <button class="nav-item" data-page="holidays">
+    <span class="nav-icon">✿</span>
+    <span>Holidays</span>
+  </button>
+
+  <button class="nav-item" data-page="about">
+    <span class="nav-icon">ⓘ</span>
+    <span>About</span>
+  </button>
+</nav>
+
+<script src="./script.js"></script>
+</body>
+</html>
